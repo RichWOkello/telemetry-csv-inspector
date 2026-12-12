@@ -1,0 +1,7 @@
+{
+  "compilerOptions": { "lib": ["dom", "dom.iterable", "deno.ns"] },
+  "tasks": {
+    "build": "deno bundle --platform browser --format iife --check app.ts -o app.js",
+    "test": "deno test telemetry_test.ts"
+  }
+}

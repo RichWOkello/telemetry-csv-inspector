@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telemetry CSV Inspector</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Telemetry CSV Inspector</h1>
+      <p>Plot a channel, spot gaps, and check readings against operating limits. Files stay in your browser.</p>
+    </header>
+    <section class="panel controls" aria-label="Data and display settings">
+      <div class="file-controls">
+        <label>Open CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+        <button id="sample" type="button">Load sample</button>
+      </div>
+      <p id="status" role="status">Choose a CSV or load the sample turbine readings.</p>
+      <div class="channel-controls">
+        <label>Channel<select id="channel" disabled></select></label>
+        <label>Lower limit<input id="lower" type="number" step="any" placeholder="Optional" disabled></label>
+        <label>Upper limit<input id="upper" type="number" step="any" placeholder="Optional" disabled></label>
+      </div>
+    </section>
+    <section id="results" class="panel results" aria-labelledby="channel-title" hidden>
+      <h2 id="channel-title"></h2>
+      <dl id="summary"></dl>
+      <canvas id="plot" role="img" aria-label="Readings in CSV row order. Missing or nonnumeric values appear as gaps."></canvas>
+      <p class="caption">CSV row order · Orange markers indicate readings outside the limits.</p>
+    </section>
+  </main>
+</body>
+</html>
