@@ -18,7 +18,9 @@ export function parseCsv(source: string): string[][] {
 
   function endRow() {
     endField();
-    if (row.length > 1 || row[0].trim()) rows.push(row);
+    if (row.length > 1 || row[0].trim() || rows[0]?.length === 1) {
+      rows.push(row);
+    }
     row = [];
   }
 
@@ -42,7 +44,7 @@ export function parseCsv(source: string): string[][] {
   if (state === "quoted") {
     throw new Error("The CSV ends inside a quoted field.");
   }
-  endRow();
+  if (row.length || field.length || state === "closed") endRow();
   return rows;
 }
 
