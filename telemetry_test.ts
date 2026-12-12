@@ -45,3 +45,18 @@ Deno.test("telemetry rejects bad CSV shapes", () => {
     assertEqual(rejected, true);
   }
 });
+
+Deno.test("single-column exports preserve empty samples in CSV row order", () => {
+  for (const newline of ["\n", "\r\n"]) {
+    const source = ["pressure", "10", "", '""', "12", ""].join(newline);
+    const dataset = readTelemetry(source);
+    assertEqual(dataset.rows, 4);
+    assertEqual(dataset.channels.get("pressure"), [10, null, null, 12]);
+  }
+});
+
+Deno.test("blank separator lines are ignored in multi-column exports", () => {
+  const dataset = readTelemetry("time,pressure\na,10\n\nb,12\n");
+  assertEqual(dataset.rows, 2);
+  assertEqual(dataset.channels.get("pressure"), [10, 12]);
+});
